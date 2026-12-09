@@ -1,8 +1,8 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { loginUser, saveLoggedInUser, storeToken } from '../../services/auth/AuthService';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2'
-import { Lock, User, Eye, EyeOff, KeyRound } from 'lucide-react'
+import { Lock, User, Eye, EyeOff, KeyRound, Clock } from 'lucide-react'
 
 const DEMO_ACCOUNTS = [
     { id: 'admin', label: 'Admin', username: 'admin', password: 'admin123' },
@@ -16,7 +16,23 @@ const LoginComponent = () => {
     const [password, setPassword] = useState(DEMO_ACCOUNTS[0].password);
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
+    const [wakingServer, setWakingServer] = useState(false);
     const navigate = useNavigate();
+
+    // Pre-warm Render free-tier backend as soon as the login page opens
+    useEffect(() => {
+        const apiUrl = import.meta.env.VITE_API_URL;
+        if (!apiUrl) return;
+        const baseUrl = apiUrl.replace(/\/api\/?$/, '');
+        fetch(baseUrl, { mode: 'no-cors' }).catch(() => {});
+    }, []);
+
+    // Show clearer feedback if login takes >4s due to cold start
+    useEffect(() => {
+        if (!loading) return;
+        const timer = setTimeout(() => setWakingServer(true), 4000);
+        return () => clearTimeout(timer);
+    }, [loading]);
 
     function fillDemoCredentials(account) {
         setUsernameOrEmail(account.username);
@@ -26,6 +42,7 @@ const LoginComponent = () => {
     async function handleLogin(e) {
         e.preventDefault();
         setLoading(true);
+        setWakingServer(false);
         try {
             const loginDto = { usernameOrEmail, password };
             const response = await loginUser(loginDto);
@@ -37,6 +54,7 @@ const LoginComponent = () => {
             navigate('/');
         } catch (error) {
             setLoading(false);
+            setWakingServer(false);
             Swal.fire('Login Failed', (error.response?.data?.message || 'Invalid credentials. Please check your username and password.'), 'error');
         }
     }
@@ -91,11 +109,11 @@ const LoginComponent = () => {
             </div>
 
             {/* Right - Login Form */}
-            <div className="flex-1 flex items-center justify-center p-8 relative bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80')" }}>
+            <div className="flex-1 flex items-center justify-center p-6 sm:p-8 relative bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80')" }}>
                 {/* Dark overlay to ensure contrast and readability of form elements */}
                 <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] z-0" />
 
-                <div className="w-full max-w-md space-y-8 relative z-10">
+                <div className="w-full max-w-md space-y-5 relative z-10">
                     {/* Mobile Logo */}
                     <div className="lg:hidden flex items-center gap-3 mb-6">
                         <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white font-black">E</div>
@@ -151,15 +169,25 @@ const LoginComponent = () => {
                             className="w-full flex items-center justify-center gap-3 py-3.5 bg-primary-600 hover:bg-primary-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary-600/30"
                         >
                             {loading ? (
-                                <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                </svg>
+                                <span className="flex items-center gap-2.5">
+                                    <svg className="animate-spin h-5 w-5 text-white shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    {wakingServer && <span className="text-sm">Waking up server… please wait</span>}
+                                </span>
                             ) : (
                                 <>Sign In</>
                             )}
                         </button>
                     </form>
+
+                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200/90 text-xs leading-relaxed">
+                        <Clock size={15} className="text-amber-400 shrink-0 mt-0.5" />
+                        <p>
+                            <span className="font-bold text-amber-300">Note:</span> Hosted on Render&apos;s free tier — if idle, the first login may take up to 1–2 minutes while the server wakes up.
+                        </p>
+                    </div>
 
                     <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-3">
                         <div className="flex items-center gap-2.5">
