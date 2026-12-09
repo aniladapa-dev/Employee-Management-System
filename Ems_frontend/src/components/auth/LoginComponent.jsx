@@ -109,31 +109,31 @@ const LoginComponent = () => {
             </div>
 
             {/* Right - Login Form */}
-            <div className="flex-1 flex items-center justify-center p-6 sm:p-8 relative bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80')" }}>
+            <div className="flex-1 flex items-center justify-center py-4 px-6 sm:px-8 relative bg-cover bg-center overflow-y-auto" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80')" }}>
                 {/* Dark overlay to ensure contrast and readability of form elements */}
                 <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-[2px] z-0" />
 
-                <div className="w-full max-w-md space-y-5 relative z-10">
+                <div className="w-full max-w-md space-y-3.5 relative z-10 my-auto">
                     {/* Mobile Logo */}
-                    <div className="lg:hidden flex items-center gap-3 mb-6">
-                        <div className="w-9 h-9 rounded-xl bg-primary-600 flex items-center justify-center text-white font-black">E</div>
-                        <span className="text-xl font-black text-white">EMS</span>
+                    <div className="lg:hidden flex items-center gap-3 mb-2">
+                        <div className="w-8 h-8 rounded-xl bg-primary-600 flex items-center justify-center text-white font-black">E</div>
+                        <span className="text-lg font-black text-white">EMS</span>
                     </div>
 
                     <div>
-                        <h2 className="text-3xl font-black text-white tracking-tight">Sign in</h2>
-                        <p className="text-slate-400 mt-1.5 font-medium">Enter your credentials to access your workspace</p>
+                        <h2 className="text-2xl font-black text-white tracking-tight">Sign in</h2>
+                        <p className="text-slate-400 mt-0.5 text-sm font-medium">Enter your credentials to access your workspace</p>
                     </div>
 
-                    <form onSubmit={handleLogin} className="space-y-5">
-                        <div className="space-y-2">
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Username or Email</label>
+                    <form onSubmit={handleLogin} className="space-y-3.5">
+                        <div className="space-y-1">
+                            <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Username or Email</label>
                             <div className="relative">
-                                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                                 <input
                                     type="text"
                                     placeholder="john.doe or john@company.com"
-                                    className="w-full pl-11 pr-4 py-3.5 bg-slate-800 border border-slate-700 text-white rounded-xl outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all font-medium placeholder:text-slate-600"
+                                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-800 border border-slate-700 text-white rounded-xl outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all font-medium placeholder:text-slate-600"
                                     value={usernameOrEmail}
                                     onChange={(e) => setUsernameOrEmail(e.target.value)}
                                     required
@@ -141,24 +141,24 @@ const LoginComponent = () => {
                             </div>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="text-xs font-black text-slate-400 uppercase tracking-widest">Password</label>
+                        <div className="space-y-1">
+                            <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">Password</label>
                             <div className="relative">
-                                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+                                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                                 <input
                                     type={showPassword ? 'text' : 'password'}
                                     placeholder="••••••••••"
-                                    className="w-full pl-11 pr-12 py-3.5 bg-slate-800 border border-slate-700 text-white rounded-xl outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all font-medium placeholder:text-slate-600"
+                                    className="w-full pl-10 pr-11 py-2.5 text-sm bg-slate-800 border border-slate-700 text-white rounded-xl outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all font-medium placeholder:text-slate-600"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     required
                                 />
                                 <button
                                     type="button"
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
                                     onClick={() => setShowPassword(!showPassword)}
                                 >
-                                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                    {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                                 </button>
                             </div>
                         </div>
@@ -166,15 +166,15 @@ const LoginComponent = () => {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="w-full flex items-center justify-center gap-3 py-3.5 bg-primary-600 hover:bg-primary-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary-600/30"
+                            className="w-full flex items-center justify-center gap-3 py-2.5 bg-primary-600 hover:bg-primary-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold rounded-xl transition-all active:scale-[0.98] shadow-lg shadow-primary-600/30"
                         >
                             {loading ? (
                                 <span className="flex items-center gap-2.5">
-                                    <svg className="animate-spin h-5 w-5 text-white shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                    <svg className="animate-spin h-4 w-4 text-white shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                     </svg>
-                                    {wakingServer && <span className="text-sm">Waking up server… please wait</span>}
+                                    {wakingServer && <span className="text-xs">Waking up server… please wait</span>}
                                 </span>
                             ) : (
                                 <>Sign In</>
@@ -182,25 +182,25 @@ const LoginComponent = () => {
                         </button>
                     </form>
 
-                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200/90 text-xs leading-relaxed">
-                        <Clock size={15} className="text-amber-400 shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200/90 text-[11px] leading-snug">
+                        <Clock size={14} className="text-amber-400 shrink-0 mt-0.5" />
                         <p>
                             <span className="font-bold text-amber-300">Note:</span> Hosted on Render&apos;s free tier — if idle, the first login may take up to 1–2 minutes while the server wakes up.
                         </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-3">
-                        <div className="flex items-center gap-2.5">
-                            <div className="p-1.5 rounded-lg bg-primary-500/15 text-primary-400 shrink-0">
-                                <KeyRound size={15} />
+                    <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                                <div className="p-1 rounded-lg bg-primary-500/15 text-primary-400 shrink-0">
+                                    <KeyRound size={13} />
+                                </div>
+                                <p className="text-[11px] font-bold text-slate-200 uppercase tracking-wider">Autofill Demo Role</p>
                             </div>
-                            <div>
-                                <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Autofill Demo Role</p>
-                                <p className="text-[11px] text-slate-400">Select a role to prefill credentials</p>
-                            </div>
+                            <p className="text-[11px] text-slate-400">Click to prefill</p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-2 gap-1.5">
                             {DEMO_ACCOUNTS.map((account) => {
                                 const isActive = usernameOrEmail === account.username && password === account.password;
                                 return (
@@ -208,14 +208,14 @@ const LoginComponent = () => {
                                         key={account.id}
                                         type="button"
                                         onClick={() => fillDemoCredentials(account)}
-                                        className={`text-left px-3 py-2 rounded-lg border transition-all cursor-pointer ${
+                                        className={`text-left px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer ${
                                             isActive
                                                 ? 'bg-primary-500/20 border-primary-500/60 text-white'
                                                 : 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:border-slate-600'
                                         }`}
                                     >
-                                        <p className="text-xs font-bold">{account.label}</p>
-                                        <p className="text-[11px] text-slate-400 font-mono truncate">
+                                        <p className="text-xs font-bold leading-tight">{account.label}</p>
+                                        <p className="text-[11px] text-slate-400 font-mono truncate mt-0.5">
                                             {account.username} / {account.password}
                                         </p>
                                     </button>
@@ -224,7 +224,7 @@ const LoginComponent = () => {
                         </div>
                     </div>
 
-                    <p className="text-center text-slate-600 text-[11px] uppercase tracking-widest font-medium">
+                    <p className="text-center text-slate-600 text-[10px] uppercase tracking-widest font-medium">
                         © 2025 EMS Platform · All rights reserved
                     </p>
                 </div>
