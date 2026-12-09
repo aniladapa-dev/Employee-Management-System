@@ -2,14 +2,22 @@ import React, { useState } from 'react'
 import { loginUser, saveLoggedInUser, storeToken } from '../../services/auth/AuthService';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2'
-import { Lock, User, LogIn, Eye, EyeOff } from 'lucide-react'
+import { Lock, User, Eye, EyeOff, KeyRound } from 'lucide-react'
+
+const DEMO_USERNAME = 'admin';
+const DEMO_PASSWORD = 'admin123';
 
 const LoginComponent = () => {
-    const [usernameOrEmail, setUsernameOrEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [usernameOrEmail, setUsernameOrEmail] = useState(DEMO_USERNAME);
+    const [password, setPassword] = useState(DEMO_PASSWORD);
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+
+    function fillDemoCredentials() {
+        setUsernameOrEmail(DEMO_USERNAME);
+        setPassword(DEMO_PASSWORD);
+    }
 
     async function handleLogin(e) {
         e.preventDefault();
@@ -149,6 +157,26 @@ const LoginComponent = () => {
                         </button>
                     </form>
 
+                    <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 flex items-center justify-between gap-4">
+                        <div className="flex items-start gap-3">
+                            <div className="p-2 rounded-lg bg-primary-500/15 text-primary-400 shrink-0">
+                                <KeyRound size={16} />
+                            </div>
+                            <div className="text-xs">
+                                <p className="font-bold text-slate-200 uppercase tracking-wider">Demo Admin Access</p>
+                                <p className="text-slate-400 mt-1">
+                                    Username: <span className="text-slate-200 font-mono font-semibold">{DEMO_USERNAME}</span> · Password: <span className="text-slate-200 font-mono font-semibold">{DEMO_PASSWORD}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={fillDemoCredentials}
+                            className="px-3 py-1.5 text-xs font-bold text-primary-300 bg-primary-500/10 hover:bg-primary-500/20 border border-primary-500/30 rounded-lg transition-colors shrink-0 cursor-pointer"
+                        >
+                            Autofill
+                        </button>
+                    </div>
 
                     <p className="text-center text-slate-600 text-[11px] uppercase tracking-widest font-medium">
                         © 2025 EMS Platform · All rights reserved
