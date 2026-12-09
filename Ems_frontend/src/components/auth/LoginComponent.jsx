@@ -4,19 +4,23 @@ import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2'
 import { Lock, User, Eye, EyeOff, KeyRound } from 'lucide-react'
 
-const DEMO_USERNAME = 'admin';
-const DEMO_PASSWORD = 'admin123';
+const DEMO_ACCOUNTS = [
+    { id: 'admin', label: 'Admin', username: 'admin', password: 'admin123' },
+    { id: 'dept', label: 'Department Lead', username: 'dept1', password: '12345678' },
+    { id: 'team', label: 'Team Lead', username: 'team1', password: '12345678' },
+    { id: 'employee', label: 'Employee', username: 'emp1', password: '12345678' },
+];
 
 const LoginComponent = () => {
-    const [usernameOrEmail, setUsernameOrEmail] = useState(DEMO_USERNAME);
-    const [password, setPassword] = useState(DEMO_PASSWORD);
+    const [usernameOrEmail, setUsernameOrEmail] = useState(DEMO_ACCOUNTS[0].username);
+    const [password, setPassword] = useState(DEMO_ACCOUNTS[0].password);
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    function fillDemoCredentials() {
-        setUsernameOrEmail(DEMO_USERNAME);
-        setPassword(DEMO_PASSWORD);
+    function fillDemoCredentials(account) {
+        setUsernameOrEmail(account.username);
+        setPassword(account.password);
     }
 
     async function handleLogin(e) {
@@ -157,25 +161,39 @@ const LoginComponent = () => {
                         </button>
                     </form>
 
-                    <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 flex items-center justify-between gap-4">
-                        <div className="flex items-start gap-3">
-                            <div className="p-2 rounded-lg bg-primary-500/15 text-primary-400 shrink-0">
-                                <KeyRound size={16} />
+                    <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-700/80 space-y-3">
+                        <div className="flex items-center gap-2.5">
+                            <div className="p-1.5 rounded-lg bg-primary-500/15 text-primary-400 shrink-0">
+                                <KeyRound size={15} />
                             </div>
-                            <div className="text-xs">
-                                <p className="font-bold text-slate-200 uppercase tracking-wider">Demo Admin Access</p>
-                                <p className="text-slate-400 mt-1">
-                                    Username: <span className="text-slate-200 font-mono font-semibold">{DEMO_USERNAME}</span> · Password: <span className="text-slate-200 font-mono font-semibold">{DEMO_PASSWORD}</span>
-                                </p>
+                            <div>
+                                <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Autofill Demo Role</p>
+                                <p className="text-[11px] text-slate-400">Select a role to prefill credentials</p>
                             </div>
                         </div>
-                        <button
-                            type="button"
-                            onClick={fillDemoCredentials}
-                            className="px-3 py-1.5 text-xs font-bold text-primary-300 bg-primary-500/10 hover:bg-primary-500/20 border border-primary-500/30 rounded-lg transition-colors shrink-0 cursor-pointer"
-                        >
-                            Autofill
-                        </button>
+
+                        <div className="grid grid-cols-2 gap-2">
+                            {DEMO_ACCOUNTS.map((account) => {
+                                const isActive = usernameOrEmail === account.username && password === account.password;
+                                return (
+                                    <button
+                                        key={account.id}
+                                        type="button"
+                                        onClick={() => fillDemoCredentials(account)}
+                                        className={`text-left px-3 py-2 rounded-lg border transition-all cursor-pointer ${
+                                            isActive
+                                                ? 'bg-primary-500/20 border-primary-500/60 text-white'
+                                                : 'bg-slate-800/70 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:border-slate-600'
+                                        }`}
+                                    >
+                                        <p className="text-xs font-bold">{account.label}</p>
+                                        <p className="text-[11px] text-slate-400 font-mono truncate">
+                                            {account.username} / {account.password}
+                                        </p>
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
 
                     <p className="text-center text-slate-600 text-[11px] uppercase tracking-widest font-medium">
