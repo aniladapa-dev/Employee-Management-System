@@ -24,14 +24,22 @@ public class AdminSeeder implements CommandLineRunner {
         this.passwordEncoder = passwordEncoder;
     }
 
+    private static final String LEGACY_BROKEN_HASH = "$2a$10$wY1txQsroSljgRv2B4w4M.z9bY6A2wO18t7.A.H/2I8XJd324kKHO";
+
     @Override
     public void run(String... args) throws Exception {
-        if (!userRepository.existsByUsername("admin")) {
+        userRepository.findByUsername("admin").ifPresentOrElse(existingAdmin -> {
+            if (LEGACY_BROKEN_HASH.equals(existingAdmin.getPassword())) {
+                existingAdmin.setPassword(passwordEncoder.encode("admin123"));
+                userRepository.save(existingAdmin);
+                System.out.println("SEEDER: Repaired legacy 'admin' password hash to 'admin123'");
+            }
+        }, () -> {
             User admin = new User();
             admin.setName("System Admin");
             admin.setUsername("admin");
             admin.setEmail("admin@ems.com");
-            admin.setPassword(passwordEncoder.encode("admin"));
+            admin.setPassword(passwordEncoder.encode("admin123"));
 
             Role adminRole = roleRepository.findByName("ROLE_ADMIN").orElseGet(() -> {
                 Role r = new Role();
@@ -44,7 +52,7 @@ public class AdminSeeder implements CommandLineRunner {
             admin.setRoles(roles);
 
             userRepository.save(admin);
-            System.out.println("SEEDER: Successfully created 'admin' user with password 'admin'");
-        }
+            System.out.println("SEEDER: Successfully created 'admin' user with password 'admin123'");
+        });
     }
 }
